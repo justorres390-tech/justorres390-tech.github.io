@@ -1,0 +1,186 @@
+<title>Me perdoa</title>
+<meta name="claude:search" content="Página de pedido de desculpas em português, com fundo amarelo e visual calmo. Mostra uma carta de amor com a foto dela e desenhos feitos pelos dois, com pequenas luzes douradas flutuando. Parecida com uma carta digital ou página de dedicatória.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap">
+<style>
+:root{
+  /* Layout: cabeçalho com sol ao fundo; carta em duas colunas (foto fixa à esquerda, texto à direita); desenhos colados como em um caderno. */
+  --butter:#fff6cc; --sun:#f7c92f; --sun-soft:#ffe58a; --paper:#fffdf1;
+  --ink:#27304f; --ink-soft:#4a5377; --line:rgba(39,48,79,.18);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--butter);
+  background-image:linear-gradient(180deg,#ffe27a 0,#ffec99 320px,#fff3b8 760px,var(--butter) 1200px);
+  color:var(--ink);
+  font:400 1.1rem/1.6 var(--serif);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 56px;
+}
+#motes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;max-width:1040px;margin-inline:auto}
+
+/* Cabeçalho */
+.hero{position:relative;overflow:clip;padding-block:72px 56px}
+.sun{position:absolute;right:-110px;top:-90px;width:min(420px,80vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff6b8 0,#ffe05c 45%,#f7c92f 100%);box-shadow:0 0 120px 40px rgba(255,214,70,.55);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05)}}
+.kicker{position:relative;font:600 1.6rem/1 var(--hand);margin:0 0 14px;color:var(--ink-soft)}
+h1{position:relative;font:400 clamp(2.3rem,7.4vw,4.5rem)/1.12 var(--serif);letter-spacing:-.01em;margin:0;max-width:15em;text-wrap:balance;animation:rise 1.2s .1s both}
+.lead{position:relative;font:italic 400 clamp(1.3rem,3.8vw,1.9rem)/1.4 var(--serif);margin:22px 0 0;max-width:24em;animation:rise 1.2s .5s both}
+.music{position:relative;overflow:clip;padding-block:24px 56px}
+.player{position:relative;max-width:720px;background:var(--paper);padding:16px;border-radius:18px;box-shadow:0 16px 36px rgba(120,86,0,.25);transform:rotate(-1deg)}
+.player::before,.player::after{content:"";position:absolute;top:-14px;width:90px;height:28px;background:rgba(247,201,47,.7);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.player::before{left:24px;transform:rotate(-5deg)}
+.player::after{right:24px;transform:rotate(4deg)}
+.screen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#ffd84d;isolation:isolate}
+.screen::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(#ffe58a 0 7deg,#ffd23f 7deg 14deg);animation:spin 90s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.disc{width:92px;height:92px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 10px 24px rgba(39,48,79,.35);transition:transform .25s}
+.disc svg{width:38px;height:38px;margin-left:5px;display:block;fill:#ffe27a}
+.play:hover .disc{transform:scale(1.08)}
+.cta{font:600 1.5rem/1 var(--hand);background:var(--paper);padding:.35rem 1rem;border-radius:999px}
+.player .note{font:600 1.3rem/1.2 var(--hand);text-align:center;margin:12px 0 0;color:var(--ink-soft)}
+.player .note a{color:inherit}
+.deco{position:absolute;color:var(--ink);opacity:.75;pointer-events:none;animation:float 7s ease-in-out infinite}
+.deco svg{display:block;width:100%;height:100%}
+@keyframes float{50%{transform:translateY(-9px)}}
+.d1{right:4%;top:18%;width:46px;height:46px}
+.d2{right:14%;top:52%;width:34px;height:34px;color:#c99a06;animation-delay:-2.5s}
+.d3{right:2%;top:70%;width:28px;height:28px;animation-delay:-4s}
+@media (max-width:820px){.deco{display:none}}
+mark{background:linear-gradient(transparent 58%,var(--sun) 58% 92%,transparent 92%);color:inherit;padding:0 .12em}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Carta */
+.letter{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,6vw,72px);align-items:start;padding-block:24px 64px}
+.photo{position:sticky;top:24px;margin:0;animation:rise 1.2s .3s both}
+.arch{position:relative;aspect-ratio:3/4;border-radius:50% 50% 22px 22px / 36% 36% 22px 22px;overflow:hidden;background:var(--paper);border:6px solid var(--paper);box-shadow:0 18px 40px rgba(120,86,0,.25)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:50% 50% 22px 22px / 36% 36% 22px 22px;background:var(--sun);z-index:-1}
+.photo{isolation:isolate}
+.photo figcaption{font:600 clamp(1.8rem,5.4vw,2.3rem)/1.2 var(--hand);color:var(--ink);text-align:center;margin-top:32px}
+.ph{width:100%;height:100%;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:16px;color:var(--ink-soft);font:600 1.35rem/1.2 var(--hand);background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(39,48,79,.07) 27px 28px),var(--paper)}
+.ph svg{width:46px;height:46px;display:block}
+.text{display:flex;flex-direction:column;gap:1.5em}
+.text p{margin:0;font:400 clamp(1.25rem,3.6vw,1.6rem)/1.6 var(--serif);max-width:30em;animation:rise 1.1s both}
+.text p:nth-child(1){animation-delay:.7s}.text p:nth-child(2){animation-delay:.9s}.text p:nth-child(3){animation-delay:1.1s}
+.text p:nth-child(4){animation-delay:1.3s}.text p:nth-child(5){animation-delay:1.5s}.text p:nth-child(6){animation-delay:1.7s}.text p:nth-child(7){animation-delay:1.9s}
+
+/* Desenhos */
+.draws{padding-block:24px 56px}
+h2{font:600 clamp(2.2rem,6vw,3rem)/1.1 var(--hand);margin:0 0 6px}
+.sketches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px 36px;align-items:center;max-width:860px}
+.sketch{position:relative;margin:0;background:var(--paper);padding:14px;box-shadow:0 12px 28px rgba(120,86,0,.22);transform:rotate(-1.8deg)}
+.sketch:nth-child(even){transform:rotate(1.6deg)}
+.sketch::before{content:"";position:absolute;top:-14px;left:50%;width:96px;height:28px;margin-left:-48px;background:rgba(247,201,47,.7);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sketch .frame{background:#fff;overflow:hidden;border:1px solid var(--line)}
+.sketch img{width:100%;height:auto;display:block}
+
+/* Final */
+.end{text-align:center;padding-block:32px 8px}
+.end p{font:600 clamp(2.2rem,8vw,3.4rem)/1.1 var(--hand);margin:0}
+.end svg{width:44px;height:44px;display:block;margin:0 auto 10px}
+
+@media (max-width:760px){
+  .hero{padding-block:56px 36px}
+  .letter{grid-template-columns:minmax(0,1fr)}
+  .photo{position:relative;top:auto;max-width:320px;margin-inline:auto 14px;width:calc(100% - 14px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<canvas id="motes" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <p class="kicker">Pra você</p>
+    <h1>E se a gente brigar um dia, nunca pense que eu não te amo.:3 </h1>
+    <p class="lead">Pelo contrário, <mark>eu te amo o dobro, o dobro.</mark></p>
+  </header>
+
+  <main class="letter">
+    <figure class="photo">
+      <div class="arch"><img src="foto-ela.jpg" alt="Foto dela" width="900" height="1600"></div>
+      <figcaption>Gatinha, a coisa mais perfeita do mundo.</figcaption>
+    </figure>
+
+    <div class="text">
+      <p>Quero falar com você porque tô te conhecendo e quero ficar com você.</p>
+      <p>Eu sei que não sou perfeito, tenho milhares de problemas e erros, mas você me faz sentir perfeito. Contigo eu me sinto pronto pra arrumar a vida toda.</p>
+      <p>Não dá pra nascer de novo, mas dá pra <mark>começar do zero contigo</mark>.</p>
+      <p>Eu não sei o que é o amor, mas se você me ensinar, valeu. Obrigado.</p>
+      <p>Nunca ficaram, mas se você puder ficar, obrigado de verdade, de todo coração.</p>
+      <p>E sério, nunca chegou alguém tão linda e maravilhosa quanto você.</p>
+      <p>Te amo demais, por isso agradeço a quem criou esse mundo, porque graças a isso eu pude te conhecer.</p>
+    </div>
+  </main>
+
+  <section class="draws" aria-labelledby="h-des">
+    <h2 id="h-des">Nós dois</h2>
+    <div class="sketches">
+      <figure class="sketch"><div class="frame"><img src="lapiz.jpg" alt="Desenho a lápis de um garoto ajoelhado oferecendo uma rosa a uma garota de cabelos cacheados, com um coração sobre eles" width="1000" height="1042"></div></figure>
+      <figure class="sketch"><div class="frame"><img src="gacha.jpg" alt="Dois personagens de desenho com arco-íris saindo da boca, em um parque, com dois ursinhos abraçados no meio" width="800" height="1360"></div></figure>
+      <figure class="sketch"><div class="frame"><img src="pixel.jpg" alt="Dois personagens em pixel art lado a lado, com um coração entre eles" width="700" height="620"></div></figure>
+      <figure class="sketch"><div class="frame"><img src="nos.jpg" alt="Dois gatos-leopardo, um azul e outro rosa, com a palavra Us e um coração entre duas letras J" width="736" height="414"></div></figure>
+    </div>
+  </section>
+
+  <section class="music" aria-labelledby="h-mus">
+    <h2 id="h-mus">Música pra vc :3</h2>
+    <div class="player">
+      <div class="screen">
+        <iframe src="https://www.youtube-nocookie.com/embed/9wiEM0s4aCQ" title="Lovers day" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="note"><a href="https://www.youtube.com/watch?v=9wiEM0s4aCQ&list=RD9wiEM0s4aCQ&start_radio=1" target="_blank" rel="noopener">Se o vídeo não carregar, abra no YouTube</a></p>
+    </div>
+    <span class="deco d1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.4l8-1.8v7.7A3.5 3.5 0 1 0 21 16.5V2z"/></svg></span>
+    <span class="deco d2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.6l-5.6 4.7L18.2 22 12 18l-6.2 4 1.8-7.7L2 9.6l7.4-.7z"/></svg></span>
+    <span class="deco d3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C3 14 4 6 8.5 6 10.5 6 12 7.5 12 9c0-1.5 1.5-3 3.500-3C20 6 21 14 12 21z"/></svg></span>
+  </section>
+
+  <footer class="end">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#27304f" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8" fill="#f7c92f"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg>
+    <p>de todo coração</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('motes'),cx=cv.getContext('2d'),W=0,H=0,m=[];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function mk(init){return{x:rnd(0,W),y:init?rnd(0,H):H+rnd(10,60),r:rnd(1.5,4.5),v:rnd(.12,.38),a:rnd(6,22),p:rnd(0,6.28),w:rnd(.4,1),o:rnd(.25,.6)}}
+  function size(){
+    var d=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    var n=W<600?14:26;m=[];for(var i=0;i<n;i++)m.push(mk(true));
+    if(reduce)paint();
+  }
+  function dot(p){
+    var x=p.x+Math.sin(p.p)*p.a;
+    var g=cx.createRadialGradient(x,p.y,0,x,p.y,p.r*3);
+    g.addColorStop(0,'rgba(255,255,255,'+p.o+')');g.addColorStop(.4,'rgba(255,214,70,'+(p.o*.7)+')');g.addColorStop(1,'rgba(255,214,70,0)');
+    cx.fillStyle=g;cx.beginPath();cx.arc(x,p.y,p.r*3,0,6.283);cx.fill();
+  }
+  function paint(){cx.clearRect(0,0,W,H);m.forEach(dot)}
+  function frame(){
+    if(!document.hidden){
+      cx.clearRect(0,0,W,H);
+      for(var i=0;i<m.length;i++){var p=m[i];p.y-=p.v;p.p+=.01*p.w;if(p.y<-20)m[i]=p=mk(false);dot(p)}
+    }
+    requestAnimationFrame(frame);
+  }
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(size,150)});
+  size();if(!reduce)requestAnimationFrame(frame);
+})();
+</script>
